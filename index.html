@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yaz.Gel. — Yaz, poşetin hazır olsun.</title>
+<meta name="description" content="Esnafın WhatsApp sipariş sekreteri. Müşterin yazar, Yaz.Gel sepeti kurar ve teyit alır, sipariş sana düşer. İzmir pilotu — sabit ücret yok.">
+<meta property="og:title" content="Yaz.Gel. — Yaz, poşetin hazır olsun.">
+<meta property="og:description" content="Esnafın WhatsApp sipariş sekreteri. Telefon susar, poşetler sıralanır.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='10' width='56' height='38' rx='12' fill='%2325D366'/%3E%3Cpath d='M12 48 L12 58 L24 48 Z' fill='%2325D366'/%3E%3Cpath d='M24 24 h16 l3 16 h-22 z M27 24 a5 5 0 0 1 10 0' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#13221E; --mut:#5C6B67;
+  --deep:#075E54; --green:#25D366; --teal:#128C7E;
+  --paper:#F5F1E8; --wall:#ECE5DD; --card:#FFFFFF; --out:#DCF8C6;
+  --red:#B3452F;
+  --disp:'Baloo 2',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+  --r:18px; --shadow:0 2px 14px rgba(19,34,30,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:78px 0}
+h1,h2,h3{font-family:var(--disp);line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:.4em}
+.lead{color:var(--mut);max-width:56ch}
+.eyebrow{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.eyebrow .t{font-family:var(--disp);font-weight:800;background:var(--deep);color:#fff;border-radius:999px;padding:.15em .7em;letter-spacing:.04em}
+.dark .eyebrow{color:#9fd6c9}
+.dark .eyebrow .t{background:var(--green);color:var(--deep)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--disp);font-weight:700;font-size:1.05rem;background:var(--green);color:var(--deep);border:none;border-radius:999px;padding:.85em 1.5em;text-decoration:none;box-shadow:0 3px 0 rgba(7,94,84,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(7,94,84,.35)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(7,94,84,.35)}
+.btn svg{width:1.15em;height:1.15em}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);box-shadow:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:0 0 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:60%;background:radial-gradient(ellipse at center,rgba(37,211,102,.18),transparent 70%);pointer-events:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-family:var(--disp);font-weight:800;font-size:1.5rem;color:#fff;text-decoration:none}
+.logo b, .logo-dots{color:var(--green)}
+.topbar .btn{font-size:.95rem;padding:.6em 1.2em}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:34px;position:relative;z-index:1}
+.hero h1{font-size:clamp(3.2rem,7vw,5rem);font-weight:800}
+.hero .slogan{font-family:var(--disp);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.6rem);color:var(--green);margin:.35em 0 .7em}
+.hero p.sub{color:#cfe5df;max-width:44ch;margin-bottom:1.6em}
+.hero .micro{margin-top:16px;font-size:.9rem;color:#9fc4bb}
+/* phone */
+.phone{background:#0b0f0e;border-radius:38px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:390px;margin-left:auto}
+.screen{background:var(--wall);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+.wa-head{background:var(--deep);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.wa-ava{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.wa-ava svg{width:20px;height:20px}
+.wa-head .n{font-weight:700;font-size:.98rem;line-height:1.1}
+.wa-head .s{font-size:.76rem;color:#a8d5cb}
+.chat{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:82%;padding:9px 12px;border-radius:14px;font-size:.9rem;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;position:relative}
+.msg.show{opacity:1;transform:none}
+.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.msg.out{background:var(--out);align-self:flex-end;border-top-right-radius:4px}
+.msg .tick{color:#34B7F1;font-size:.72rem;float:right;margin:.5em 0 0 .6em}
+.msg .receipt{font-variant-numeric:tabular-nums;display:block;border-left:3px solid var(--green);padding-left:8px;margin:2px 0 6px}
+.typing{align-self:flex-end;background:var(--out);border-radius:14px;padding:11px 14px;display:none;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.typing.show{display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+/* sections */
+.on-white{background:#fff}
+.on-wall{background:var(--wall)}
+.dark{background:var(--deep);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.card h3{font-size:1.18rem;margin:14px 0 8px}
+.card p{color:var(--mut);font-size:.95rem}
+.icon{width:46px;height:46px;border-radius:14px;background:var(--deep);display:grid;place-items:center}
+.icon.g{background:var(--green)}
+.icon svg{width:24px;height:24px}
+/* dert bölümü */
+.clutter{background:var(--wall);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow)}
+.clutter .row{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px}
+.clutter .b{background:#fff;border-radius:12px;border-top-left-radius:4px;padding:8px 12px;font-size:.92rem;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.clutter .time{font-size:.75rem;color:var(--mut);margin-top:10px;flex:none}
+.clutter .foot{font-style:italic;color:var(--mut);font-size:.92rem;margin-top:16px}
+.pain{display:flex;gap:16px;margin-bottom:26px}
+.pain .icon{flex:none}
+.pain h3{font-size:1.15rem;font-family:var(--disp);margin-bottom:2px}
+.pain p{color:var(--mut);font-size:.95rem}
+/* hesap */
+.calc{background:var(--deep);color:#fff;border-radius:var(--r);padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:40px}
+.calc label{font-weight:600;display:block;margin-bottom:14px}
+.calc input[type=range]{width:100%;accent-color:var(--green)}
+.calc .nval{font-family:var(--disp);font-weight:800;font-size:1.4rem;color:var(--green)}
+.calc .res{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25}
+.calc .res b{color:var(--green)}
+.calc .asm{font-size:.8rem;color:#9fc4bb;margin-top:12px}
+/* karşılaştırma */
+.panel{border-radius:var(--r);padding:32px;height:100%}
+.panel.bad{background:#F7ECE8}
+.panel.good{background:var(--deep);color:#fff}
+.panel .big{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5vw,3.6rem);line-height:1}
+.panel.bad .big{color:var(--red)}
+.panel.good .big{color:var(--green)}
+.panel .tag{font-weight:700;margin-bottom:10px}
+.panel.bad .tag{color:var(--red)}
+.panel p{font-size:.97rem;margin-top:14px}
+.panel.bad p{color:#6b4a41}
+.panel.good p{color:#d7ebe6}
+.assets{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+.assets .a{border-top:3px solid var(--green);padding-top:14px}
+.assets h3{font-size:1.05rem;margin-bottom:4px}
+.assets p{color:var(--mut);font-size:.92rem}
+/* bantlar */
+.band{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.band .mini{background:#0b3f38;border-radius:22px;padding:26px;max-width:330px;justify-self:center}
+.band .mini .q{background:var(--green);color:var(--deep);font-family:var(--disp);font-weight:800;text-align:center;border-radius:999px;padding:.6em 1em;margin:14px 0}
+.band .mini .r{background:var(--wall);color:var(--ink);border-radius:12px;padding:12px;font-size:.9rem}
+.band .mini .cap{text-align:center;color:#9fc4bb;font-size:.85rem}
+/* sss */
+details{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;list-style:none;font-weight:700;font-family:var(--disp);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--disp);font-weight:800;color:var(--teal);font-size:1.3rem;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .a{padding:0 22px 18px;color:var(--mut);font-size:.96rem}
+/* kapanış */
+.close .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:36px 0}
+.close .c{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:22px}
+.close .c h3{color:var(--green);font-size:1.1rem;margin-bottom:6px}
+.close .c p{color:#cfe5df;font-size:.92rem}
+.qr-row{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.qr{background:#fff;border-radius:16px;padding:12px;width:150px;flex:none}
+footer{background:#052E29;color:#8fb5ad;font-size:.85rem;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* fab */
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 22px rgba(7,94,84,.4);opacity:0;pointer-events:none;transform:scale(.8);transition:.25s}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+.fab svg{width:30px;height:30px}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.msg{opacity:1!important;transform:none!important;transition:none}
+  .typing{display:none!important}
+}
+@media (max-width:900px){
+  section{padding:58px 0}
+  .hero-grid,.grid2,.band,.calc{grid-template-columns:1fr}
+  .grid3,.assets,.close .cards{grid-template-columns:1fr}
+  .phone{margin:0 auto;max-width:340px}
+  .screen{height:500px}
+  .hero-grid{gap:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero dark">
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="logo" href="#top">Yaz<b>.</b>Gel<b>.</b></a>
+      <a class="btn" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum." >WhatsApp'tan yaz</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="t">06:58</span> dükkân açılıyor</span>
+        <h1>Yaz<span class="logo-dots">.</span>Gel<span class="logo-dots">.</span></h1>
+        <p class="slogan">Yaz, poşetin hazır olsun.</p>
+        <p class="sub">Esnafın WhatsApp sipariş sekreteri. Müşterin nasıl konuşuyorsa öyle yazar; Yaz.Gel anlar, sepeti kurar, teyidini alır — sipariş sana düşer. Sen sadece poşeti hazırlarsın.</p>
+        <a class="btn" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp'tan yaz</a>
+        <p class="micro">İzmir pilotu · mahallende sınırlı kontenjan · sabit ücret yok</p>
+      </div>
+      <div class="phone" aria-label="Örnek sipariş yazışması">
+        <div class="screen">
+          <div class="wa-head">
+            <span class="wa-ava"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.4" stroke-linejoin="round"><path d="M6.5 8h11l1.2 12h-13.4z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
+            <div><div class="n">Yaz.Gel.</div><div class="s">çevrimiçi</div></div>
+          </div>
+          <div class="chat" id="chat" aria-live="off"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ DERT ═══ -->
+<section class="on-white" id="dert">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="t">07:12</span> mesajlar başladı</span>
+    <h2 class="rv">Sipariş bereket. Almak, külfet.</h2>
+    <p class="lead rv">Müşterin zaten WhatsApp'tan yazıyor. Hangisi senin derdin?</p>
+    <div class="grid2" style="margin-top:38px;align-items:start">
+      <div class="clutter rv">
+        <div class="row"><span class="b">Abi yarım kilo ezine ayırır mısın</span><span class="time">07:12</span></div>
+        <div class="row"><span class="b">Bugün tulum var mı? Kaça?</span><span class="time">07:13</span></div>
+        <div class="row"><span class="b">Saat kaça kadar açıksınız?</span><span class="time">07:15</span></div>
+        <div class="row"><span class="b">Dün mesaj attım, cevap gelmedi 🙁</span><span class="time">12:41</span></div>
+        <div class="row"><span class="b">Kapalısınız ama yarına 2 tepsi su böreği?</span><span class="time">22:47</span></div>
+        <p class="foot">… hepsi sen tartıdayken, kasadayken, fırındayken.</p>
+      </div>
+      <div>
+        <div class="pain rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><h3>Yoğun saat kilidi</h3><p>Cuma sabahı hem tezgâh hem telefon — ikisine aynı anda yetişilmez. Yetişilmeyen sipariş kaçar.</p></div></div>
+        <div class="pain rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9a8 8 0 0 1 14-3m2 9a8 8 0 0 1-14 3"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><div><h3>Aynı soruların yorgunluğu</h3><p>"Kaça? Var mı? Kaçta kapatıyorsunuz?" — günde kırk kez. Bıktırır.</p></div></div>
+        <div class="pain rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 3h10l1 18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><div><h3>Kafada tutulan sipariş</h3><p>Kim ne istedi, saat kaçta alacak — unutulur, karışır, tartışma çıkar.</p></div></div>
+        <div class="pain rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/><path d="M2 2l20 20"/></svg></span><div><h3>Kaçan satış</h3><p>Cevapsız kalan mesaj, komşu dükkâna giden müşteridir.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KAZANÇ ═══ -->
+<section id="kazanc">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="t">09:40</span> telefon sustu</span>
+    <h2 class="rv">Telefon susunca ne kazanırsın?</h2>
+    <div class="grid2" style="margin-top:38px">
+      <div class="card rv"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><h3>Günde ~1 saatini geri al</h3><p>Mesele sipariş başına 2-3 dakika değil, bölünen iş: tartıdan kalkan el işe geç döner. O saat üretime, vitrine, eve gider.</p></div>
+      <div class="card rv"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10l1-6h14l1 6"/><path d="M4 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M5 13v8h14v-8M9 21v-5h6v5"/></svg></span><h3>Eleman almadan büyü</h3><p>Cumartesi yoğunluğuna part-time yok, "telefona kim bakacak" tartışması yok. Çırağın işi telefon değil, poşet olur.</p></div>
+      <div class="card rv"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><h3>Sen uyurken sipariş toplar</h3><p>Akşam 22:47'de yazan müşteri, sabah üretim planındadır. Dükkân kapanır — sipariş defteri kapanmaz.</p></div>
+      <div class="card rv"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></span><h3>Müşterin ilk kez kayıtlı — ve senin</h3><p>Kim, neyi, ne sıklıkla alıyor: yirmi yıllık müşteri listen artık ölçülebilir bir varlık. Pazar yerinde platformundur; burada senindir.</p></div>
+    </div>
+
+    <div class="calc rv">
+      <div>
+        <label for="rng">Günde kaç siparişi telefonla alıyorsun? <span class="nval" id="nval">20</span></label>
+        <input type="range" id="rng" min="5" max="60" step="1" value="20">
+        <p class="asm">Hesap: sipariş başına ~3 dk konuşma + ~4 dk bölünen işi toparlama, ayda 26 iş günü.</p>
+      </div>
+      <div>
+        <p class="res">Ayda <b id="rh">61 saat</b>, yılda <b id="rd">91 iş günü</b> telefondasın.</p>
+        <a class="btn" style="margin-top:20px" href="https://wa.me/905325550313?text=Hesab%C4%B1%20g%C3%B6rd%C3%BCm%20%E2%80%94%20saatimi%20geri%20istiyorum.">Saatimi geri istiyorum</a>
+      </div>
+    </div>
+    <p class="lead rv" style="margin-top:26px;font-weight:600;color:var(--teal)">Ve sabahki sipariş listesi = günün üretim planı. Ne üreteceğin bellidir — fire azalır.</p>
+  </div>
+</section>
+
+<!-- ═══ NASIL ═══ -->
+<section class="on-wall" id="nasil">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="t">12:05</span> sipariş düştü</span>
+    <h2 class="rv">Nasıl çalışır? Üç adım.</h2>
+    <div class="grid3" style="margin-top:38px">
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></span><h3>1 · Müşteri yazar</h3><p>Tezgâhtaki karekodu okutur ya da rehberindeki numaraya yazar. Sıra beklemez, telefon çaldırmaz.</p></div>
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><h3>2 · Yaz.Gel sepeti kurar</h3><p>Ürünü eşler, miktarı netleştirir, emin olmadığını sorar. Müşteri sepeti görür ve onaylar.</p></div>
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9"/><path d="M22 7l-10 6L2 7"/><path d="M16 19l2 2 4-4"/></svg></span><h3>3 · Sipariş sana düşer</h3><p>Anında bildirim: kalemler, tutar, teslim saati. Sen poşeti hazırlarsın — müşteri gelir, alır.</p></div>
+    </div>
+    <p class="lead rv" style="margin-top:30px;font-style:italic">Kurulumdan sonra değişen tek şey: telefon susar, poşetler sıralanır — sipariş defteri hiç kapanmaz.</p>
+  </div>
+</section>
+
+<!-- ═══ GÜVEN ═══ -->
+<section class="on-white" id="guven">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="t">15:30</span> hesap günü</span>
+    <h2 class="rv">Hesap işi şakaya gelmez. Bizde de gelmiyor.</h2>
+    <div class="grid3" style="margin-top:38px">
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Fiyatı kasa söyler</h3><p>Fiyat, tutar ve toplam her zaman senin listenden hesaplanır — sohbetten değil. Yanlış fiyat söylenemez.</p></div>
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Söz verilen fiyat, ödenen fiyattır</h3><p>Ürün sepete girdiği andaki fiyatla kilitlenir. Sen zam yapsan bile müşterinin onayladığı tutar değişmez.</p></div>
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg></span><h3>Onaysız sipariş kapanmaz</h3><p>Müşteri son adımda sepetin tamamını görür: kalemler, tutar, teslim saati. Yanlış anlaşılma orada düzelir.</p></div>
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10"/><path d="M4 7l3-4 3 4a3 3 0 0 1-6 0zM14 7l3-4 3 4a3 3 0 0 1-6 0z"/></svg></span><h3>Tartıda dürüstlük</h3><p>Kilo ile satılan üründe tutar "~" ile yaklaşık gösterilir, terazide kesinleşir. Gramaj kavgası çıkmaz.</p></div>
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M12 9v3M12 15h.01"/></svg></span><h3>Uydurmaz, sorar</h3><p>Emin olmadığı üründe tahmin yürütmez — müşteriye sorar. Yanlış ürün poşete girmez.</p></div>
+      <div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21z"/></svg></span><h3>Müşterini tanır</h3><p>"Her zamanki", "anneannemin peyniri" — bir kere öğrenir, hep hatırlar. Adresi ikinci siparişte sormaz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KOMİSYON ═══ -->
+<section id="komisyon">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="t">18:30</span> kasa sayımı</span>
+    <h2 class="rv">Sabit ücret yok. Kazandıkça, azıcık.</h2>
+    <div class="grid2" style="margin-top:38px;align-items:stretch">
+      <div class="panel bad rv">
+        <p class="tag">Bilinen pazar yerleri</p>
+        <p class="big">%32'ye varan</p>
+        <p style="color:#8a5a4e;font-size:.9rem">komisyon (dağıtım + sipariş iletim, KDV hariç)</p>
+        <p>Üstelik müşteri gelip alsa bile <b>gel-al siparişinden %12</b> kesilir. Müşteri verisi platformda kalır — senin değildir.</p>
+      </div>
+      <div class="panel good rv">
+        <p class="tag" style="color:var(--green)">Yaz.Gel.</p>
+        <p class="big">%3–5</p>
+        <p style="color:#9fc4bb;font-size:.9rem">kendi müşterinde · bizim getirdiğimizde %10–12</p>
+        <p>Kendi müşterin için neredeyse bedava bir sipariş sekreteri; bizim getirdiğimiz her müşteri saf ek ciro. <b style="color:#fff">Müşteri ve sipariş verisi senindir, sende kalır.</b></p>
+      </div>
+    </div>
+    <div class="assets rv">
+      <div class="a"><h3>Haftalık işletme aynası</h3><p>En çok satan, tekrar eden müşteri, saat dağılımı — her hafta cebinde. Mini işletme danışmanı.</p></div>
+      <div class="a"><h3>Üretim planı verisi</h3><p>Sabahki sipariş listesi günün planıdır; çöpe giden ürün azalır. Fire, doğrudan kârdır.</p></div>
+      <div class="a"><h3>Devir değeri</h3><p>Kayıtlı, ulaşılabilir müşteri tabanı dükkânın satılabilir varlığıdır — ilk kez defterde.</p></div>
+    </div>
+    <p class="rv" style="margin-top:30px"><a class="btn" href="https://wa.me/905325550313?text=Komisyon%20modelini%20konu%C5%9Fmak%20istiyorum.">Komisyonu konuşalım</a></p>
+  </div>
+</section>
+
+<!-- ═══ CANIM ÇEKTİ ═══ -->
+<section class="dark" id="canimcekti">
+  <div class="wrap band">
+    <div>
+      <span class="eyebrow rv"><span class="t">20:15</span> yeni müşteri</span>
+      <h2 class="rv">Üstüne: sana yeni müşteri de getiriyoruz</h2>
+      <p class="rv" style="color:#cfe5df;max-width:52ch"><b style="color:var(--green)">Canım Çekti</b> — canı bir şey çeken İzmirlinin kanalı. Instagram'da ürününün videosunu gezdiririz; canı çeken tek dokunuşla WhatsApp'a düşer, uygulama indirmeden sipariş verir.</p>
+      <p class="rv" style="color:#cfe5df;margin-top:14px;max-width:52ch"><b>Herkes listelenmez.</b> Her bölgeden, her kategoride yalnızca seçtiğimiz birkaç işletme. Sen "bölgenin iyisi" olarak yer alırsın — kalabalık listede kaybolmazsın.</p>
+      <p class="rv" style="color:#9fc4bb;font-size:.9rem;margin-top:14px;font-style:italic">Bu kanaldan gelen müşteride komisyon %10–12 — reklamı biz öderiz, sen sadece siparişi hazırlarsın.</p>
+    </div>
+    <div class="mini rv">
+      <p class="cap">Instagram reklamı</p>
+      <div class="q">Canın ne çekti?</div>
+      <p class="cap">↓ tek dokunuş</p>
+      <div class="r" style="margin-top:12px">Künefe mi çekti? 😋 Doğru yerdesin — kaç porsiyon hazırlayalım?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ YAZGELSİN ═══ -->
+<section class="on-white" id="yazgelsin">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="t">21:00</span> kurye çıktı</span>
+    <h2 class="rv">Kuryen mi var? O zaman: Yaz<span class="logo-dots">.</span>Gelsin<span class="logo-dots">.</span></h2>
+    <p class="lead rv"><b>Aynı sekreter, teslimatlı hali.</b> Müşterin adresini yazar ya da konumunu atar — sipariş, adres ve saatle birlikte önüne düşer. Teslimatı kendi kuryen yapar; biz kuryene karışmayız, komisyonun düşük kalır.</p>
+    <div class="grid2" style="margin-top:34px">
+      <div class="card rv"><h3 style="margin-top:0">📍 Adres dert değil</h3><p>Yazar ya da konum atar; kayıtlı adresi ikinci siparişte tek "evet"le onaylar.</p></div>
+      <div class="card rv"><h3 style="margin-top:0">🕖 Saat net</h3><p>"Akşam 7 gibi" bile anlaşılır — sipariş sana 19:00 diye düşer.</p></div>
+      <div class="card rv"><h3 style="margin-top:0">👆 Tek dokunuş seçim</h3><p>Gel-al mı, adrese mi? Müşteri butona basar, yazışma uzamaz.</p></div>
+      <div class="card rv"><h3 style="margin-top:0">🗺️ Gel-al'da yol tarifi</h3><p>Gelip alacak müşteriye dükkânının haritadaki yeri otomatik gider.</p></div>
+    </div>
+    <p class="rv" style="margin-top:28px"><a class="btn" href="https://wa.me/905325550313?text=Kuryem%20var%2C%20Yaz.Gelsin%27i%20konu%C5%9Fal%C4%B1m.">Kuryem var, konuşalım</a></p>
+  </div>
+</section>
+
+<!-- ═══ SSS ═══ -->
+<section id="sss">
+  <div class="wrap" style="max-width:820px">
+    <span class="eyebrow rv"><span class="t">21:40</span> aklına takılanlar</span>
+    <h2 class="rv">Sorulara cevaplar</h2>
+    <div style="margin-top:30px">
+      <details class="rv"><summary>Fiyat listemi nasıl vereceğim?</summary><div class="a">Fotoğraf, kâğıt, Excel, sözlü — nasıl duruyorsa öyle. Sisteme biz işleriz; sen hiçbir ekrana ürün girmezsin.</div></details>
+      <details class="rv"><summary>Teknik bilgim yok.</summary><div class="a">Gerekmiyor. Senin tarafında panel de ekran da yok; sipariş sana bildirim olarak düşer, sen poşeti hazırlarsın.</div></details>
+      <details class="rv"><summary>Fiyatlarım sık değişiyor.</summary><div class="a">Söylersin, güncellenir. Sepetteki müşteri eski fiyatından etkilenmez — söz verilen fiyat kilitlidir.</div></details>
+      <details class="rv"><summary>Müşterim yaşlı, uygulama kullanmaz.</summary><div class="a">Uygulama yok; zaten kullandığı WhatsApp. Yakında sesli mesajla da sipariş verebilecek.</div></details>
+      <details class="rv"><summary>Gece gelen mesajlara da mı bakıyor?</summary><div class="a">Evet. Dükkân kapalıyken gelen sipariş sabah önünde olur. Vitrin 7/24 açık.</div></details>
+      <details class="rv"><summary>Vazgeçersem?</summary><div class="a">Kapatırız, soru sormayız. İlk ay zaten komisyonsuz — denemenin riski yok.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KAPANIŞ ═══ -->
+<section class="dark close" id="basla">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="t">22:47</span> dükkân kapandı — defter açık</span>
+    <h2 class="rv" style="font-size:clamp(2rem,4.5vw,3rem)">İzmir'de başlıyoruz.</h2>
+    <p class="rv" style="color:#cfe5df">Mahallende sınırlı sayıda işletmeyle. İlk gelenler kurulur, kalanlar bekler.</p>
+    <div class="cards">
+      <div class="c rv"><h3>Sıfır risk</h3><p>İlk ay komisyonsuz. Abonelik yok, cihaz yok.</p></div>
+      <div class="c rv"><h3>Yarım saat</h3><p>Fiyat listeni getir, gerisini biz kurarız.</p></div>
+      <div class="c rv"><h3>Bugün başlar</h3><p>Karekod levhan hazır — tezgâha koy, yeter.</p></div>
+    </div>
+    <div class="qr-row rv">
+      <div class="qr" aria-label="WhatsApp karekodu">
+        <img src="qr.svg" alt="WhatsApp karekodu" style="width:100%;height:auto">
+
+      </div>
+      <div>
+        <p style="font-family:var(--disp);font-weight:800;font-size:1.4rem">Okut, ilk mesajın hazır.</p>
+        <a class="btn" style="margin-top:14px" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum.">WhatsApp'tan yaz</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 GELaiL · Yaz.Gel. bir GELaiL ürünüdür</span>
+    <span>İzmir · KVKK aydınlatma metni yayına hazırlanıyor</span>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum." aria-label="WhatsApp'tan yaz">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</a>
+
+<script>
+// ── kayarken beliren bölümler ──
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ── hesap ──
+const rng=document.getElementById('rng'),nval=document.getElementById('nval'),rh=document.getElementById('rh'),rd=document.getElementById('rd');
+function calc(){const n=+rng.value;nval.textContent=n;const saat=Math.round(n*7*26/60);const gun=Math.round(saat*12/8);rh.textContent=saat+' saat';rd.textContent=gun+' iş günü'}
+rng.addEventListener('input',calc);calc();
+
+// ── FAB ──
+const fab=document.getElementById('fab');
+addEventListener('scroll',()=>{fab.classList.toggle('show',scrollY>500)},{passive:true});
+
+// ── hero canlı sohbet ──
+const chatEl=document.getElementById('chat');
+const seq=[
+ {s:'in', h:'Yarım kilo ezine, 2 kavanoz kestane balı. Bi de anneannemin peyniri 😊', d:900},
+ {s:'out',h:'Anneannenin peyniri = Tam Yağlı Tulum, hatırlıyorum 🙂 Üçünü de ekledim. Başka bir şey? <span class="tick">✓✓</span>', d:1700, type:true},
+ {s:'in', h:'Yok, tamamdır. Yarın öğlen alırım', d:1400},
+ {s:'out',h:'<span class="receipt">Ezine ~0,5 kg — ~225₺<br>Kestane balı ×2 — 700₺<br>Tulum ~0,5 kg — ~300₺<br><b>Toplam ~1.225₺ · Yarın 12:00 · Gel-al</b></span>Onaylıyor musun? <span class="tick">✓✓</span>', d:2100, type:true},
+ {s:'in', h:'Onay 👍', d:1400},
+ {s:'out',h:'Poşetin 12:00\'de hazır. Bekleriz! <span class="tick">✓✓</span>', d:2600, type:true}
+];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderStatic(){chatEl.innerHTML='';seq.forEach(m=>{const b=document.createElement('div');b.className='msg '+m.s+' show';b.innerHTML=m.h;chatEl.appendChild(b)})}
+async function play(){
+  chatEl.innerHTML='';
+  const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';
+  for(const m of seq){
+    if(m.type){chatEl.appendChild(ty);ty.classList.add('show');await wait(1000);ty.classList.remove('show');ty.remove()}
+    const b=document.createElement('div');b.className='msg '+m.s;b.innerHTML=m.h;chatEl.appendChild(b);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));
+    await wait(m.d);
+  }
+  await wait(3500);play();
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+reduced?renderStatic():play();
+</script>
+</body>
+</html>
