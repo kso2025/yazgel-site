@@ -55,14 +55,15 @@ h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:.4em}
 .hero .micro{margin-top:16px;font-size:.9rem;color:#9fc4bb}
 /* phone */
 .phone{background:#0b0f0e;border-radius:38px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:390px;margin-left:auto}
-.screen{background:var(--wall);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+.screen{background:var(--wall);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:auto;min-height:520px;max-height:600px}
 .wa-head{background:var(--deep);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 16px}
 .wa-ava{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
 .wa-ava svg{width:20px;height:20px}
 .wa-head .n{font-weight:700;font-size:.98rem;line-height:1.1}
 .wa-head .s{font-size:.76rem;color:#a8d5cb}
-.chat{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden;justify-content:flex-end}
-.msg{max-width:82%;padding:9px 12px;border-radius:14px;font-size:.9rem;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;position:relative}
+.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;justify-content:flex-start;scrollbar-width:none}
+.chat::-webkit-scrollbar{display:none}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:.95rem;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;position:relative}
 .msg.show{opacity:1;transform:none}
 .msg.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
 .msg.out{background:var(--out);align-self:flex-end;border-top-right-radius:4px}
@@ -95,6 +96,15 @@ h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:.4em}
 .pain .icon{flex:none}
 .pain h3{font-size:1.15rem;font-family:var(--disp);margin-bottom:2px}
 .pain p{color:var(--mut);font-size:.95rem}
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 8px}
+.picker-q{font-family:var(--disp);font-weight:700;color:var(--mut);margin-right:4px}
+.chip{font-family:var(--body);font-weight:600;font-size:.95rem;cursor:pointer;background:#fff;color:var(--ink);border:2px solid #dfe6e3;border-radius:999px;padding:.5em 1.1em;transition:.15s}
+.chip:hover{border-color:var(--teal)}
+.chip.is-on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.strip{background:var(--wall);border-left:5px solid var(--green);border-radius:var(--r);padding:28px;margin-top:38px}
+.strip h3{font-family:var(--disp);font-size:1.35rem;margin-bottom:10px}
+.strip p{color:var(--mut);font-size:.98rem;max-width:70ch}
+.strip p.hard{margin-top:12px;color:var(--ink)}
 /* hesap */
 .calc{background:var(--deep);color:#fff;border-radius:var(--r);padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:40px}
 .calc label{font-weight:600;display:block;margin-bottom:14px}
@@ -158,7 +168,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .hero-grid,.grid2,.band,.calc{grid-template-columns:1fr}
   .grid3,.assets,.close .cards{grid-template-columns:1fr}
   .phone{margin:0 auto;max-width:340px}
-  .screen{height:500px}
   .hero-grid{gap:40px}
 }
 </style>
@@ -170,7 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   <div class="wrap">
     <nav class="topbar">
       <a class="logo" href="#top">Yaz<b>.</b>Gel<b>.</b></a>
-      <a class="btn" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum." >WhatsApp'tan yaz</a>
+      <a class="btn" data-wa href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum." >WhatsApp'tan yaz</a>
     </nav>
     <div class="hero-grid">
       <div>
@@ -178,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <h1>Yaz<span class="logo-dots">.</span>Gel<span class="logo-dots">.</span></h1>
         <p class="slogan">Yaz, poşetin hazır olsun.</p>
         <p class="sub">Esnafın WhatsApp sipariş sekreteri. Müşterin nasıl konuşuyorsa öyle yazar; Yaz.Gel anlar, sepeti kurar, teyidini alır — sipariş sana düşer. Sen sadece poşeti hazırlarsın.</p>
-        <a class="btn" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum.">
+        <a class="btn" data-wa href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum.">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           WhatsApp'tan yaz</a>
         <p class="micro">İzmir pilotu · mahallende sınırlı kontenjan · sabit ücret yok</p>
@@ -201,22 +210,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   <div class="wrap">
     <span class="eyebrow rv"><span class="t">07:12</span> mesajlar başladı</span>
     <h2 class="rv">Sipariş bereket. Almak, külfet.</h2>
+    <div class="picker rv" role="group" aria-label="İşletme türü seç">
+      <span class="picker-q">Sen hangisisin?</span>
+      <button class="chip is-on" data-sec="sarkuteri">Şarküteri</button>
+      <button class="chip" data-sec="tatlici">Tatlıcı</button>
+      <button class="chip" data-sec="kasap">Kasap</button>
+      <button class="chip" data-sec="borekci">Börekçi / Fırın</button>
+      <button class="chip" data-sec="diger">Diğer</button>
+    </div>
+    <p class="lead rv" id="vaat" style="font-weight:600;color:var(--teal)">Tartıdan kalkma. Yazan yazsın, poşet hazır olsun.</p>
     <p class="lead rv">Müşterin zaten WhatsApp'tan yazıyor. Hangisi senin derdin?</p>
     <div class="grid2" style="margin-top:38px;align-items:start">
-      <div class="clutter rv">
-        <div class="row"><span class="b">Abi yarım kilo ezine ayırır mısın</span><span class="time">07:12</span></div>
-        <div class="row"><span class="b">Bugün tulum var mı? Kaça?</span><span class="time">07:13</span></div>
-        <div class="row"><span class="b">Saat kaça kadar açıksınız?</span><span class="time">07:15</span></div>
-        <div class="row"><span class="b">Dün mesaj attım, cevap gelmedi 🙁</span><span class="time">12:41</span></div>
-        <div class="row"><span class="b">Kapalısınız ama yarına 2 tepsi su böreği?</span><span class="time">22:47</span></div>
-        <p class="foot">… hepsi sen tartıdayken, kasadayken, fırındayken.</p>
-      </div>
+      <div class="clutter rv" id="dertBox"></div>
       <div>
         <div class="pain rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><h3>Yoğun saat kilidi</h3><p>Cuma sabahı hem tezgâh hem telefon — ikisine aynı anda yetişilmez. Yetişilmeyen sipariş kaçar.</p></div></div>
         <div class="pain rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9a8 8 0 0 1 14-3m2 9a8 8 0 0 1-14 3"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></span><div><h3>Aynı soruların yorgunluğu</h3><p>"Kaça? Var mı? Kaçta kapatıyorsunuz?" — günde kırk kez. Bıktırır.</p></div></div>
         <div class="pain rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 3h10l1 18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><div><h3>Kafada tutulan sipariş</h3><p>Kim ne istedi, saat kaçta alacak — unutulur, karışır, tartışma çıkar.</p></div></div>
         <div class="pain rv"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/><path d="M2 2l20 20"/></svg></span><div><h3>Kaçan satış</h3><p>Cevapsız kalan mesaj, komşu dükkâna giden müşteridir.</p></div></div>
       </div>
+    </div>
+    <div class="strip rv">
+      <h3>Sen zaten e-ticaret yapıyorsun.</h3>
+      <p>Telefonundaki o mesajlar birer siparişti; ödemesiz, kayıtsız, defterisiz. Yaz.Gel yeni bir kanal açmıyor — <b>açtığın kanala defter veriyor.</b></p>
+      <p class="hard">Ama defteri olmayan satış, olmamış satıştır. Genç müşteri telefon açmaz, yazar. Yazdığına cevap gelmezse bir daha sormaz — komşuya gider. Dükkân açık, tezgâh dolu, <b>ama o satış hiç olmadı.</b></p>
     </div>
   </div>
 </section>
@@ -231,6 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <div class="card rv"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10l1-6h14l1 6"/><path d="M4 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M5 13v8h14v-8M9 21v-5h6v5"/></svg></span><h3>Eleman almadan büyü</h3><p>Cumartesi yoğunluğuna part-time yok, "telefona kim bakacak" tartışması yok. Çırağın işi telefon değil, poşet olur.</p></div>
       <div class="card rv"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><h3>Sen uyurken sipariş toplar</h3><p>Akşam 22:47'de yazan müşteri, sabah üretim planındadır. Dükkân kapanır — sipariş defteri kapanmaz.</p></div>
       <div class="card rv"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></span><h3>Müşterin ilk kez kayıtlı — ve senin</h3><p>Kim, neyi, ne sıklıkla alıyor: yirmi yıllık müşteri listen artık ölçülebilir bir varlık. Pazar yerinde platformundur; burada senindir.</p></div>
+      <div class="card rv"><span class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-1.5 14h-15z"/><path d="M8 6V4h8v2"/><path d="M9 11l6 6M15 11l-6 6"/></svg></span><h3>Akşam kalanı çöpe gitmesin</h3><p>Saat 18:00, tezgâhta üç tepsi duruyor. Yaz.Gel senin ne sattığını, kimin ne aldığını bilir — <b>kalan ürün, isteyen müşteriye ulaşır.</b> Çöpe giden ürün doğrudan zarardır; satılan kalan, doğrudan kâr.</p></div>
     </div>
 
     <div class="calc rv">
@@ -314,6 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <h2 class="rv">Üstüne: sana yeni müşteri de getiriyoruz</h2>
       <p class="rv" style="color:#cfe5df;max-width:52ch"><b style="color:var(--green)">Canım Çekti</b> — canı bir şey çeken İzmirlinin kanalı. Instagram'da ürününün videosunu gezdiririz; canı çeken tek dokunuşla WhatsApp'a düşer, uygulama indirmeden sipariş verir.</p>
       <p class="rv" style="color:#cfe5df;margin-top:14px;max-width:52ch"><b>Herkes listelenmez.</b> Her bölgeden, her kategoride yalnızca seçtiğimiz birkaç işletme. Sen "bölgenin iyisi" olarak yer alırsın — kalabalık listede kaybolmazsın.</p>
+      <p class="rv" style="color:#cfe5df;margin-top:14px;max-width:52ch">Akşamüstü elinde kalan ürün de buradan çıkar: canı çeken müşteri, senin tezgâhında duranı görür.</p>
       <p class="rv" style="color:#9fc4bb;font-size:.9rem;margin-top:14px;font-style:italic">Bu kanaldan gelen müşteride komisyon %10–12 — reklamı biz öderiz, sen sadece siparişi hazırlarsın.</p>
     </div>
     <div class="mini rv">
@@ -350,6 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <details class="rv"><summary>Fiyat listemi nasıl vereceğim?</summary><div class="a">Fotoğraf, kâğıt, Excel, sözlü — nasıl duruyorsa öyle. Sisteme biz işleriz; sen hiçbir ekrana ürün girmezsin.</div></details>
       <details class="rv"><summary>Teknik bilgim yok.</summary><div class="a">Gerekmiyor. Senin tarafında panel de ekran da yok; sipariş sana bildirim olarak düşer, sen poşeti hazırlarsın.</div></details>
       <details class="rv"><summary>Fiyatlarım sık değişiyor.</summary><div class="a">Söylersin, güncellenir. Sepetteki müşteri eski fiyatından etkilenmez — söz verilen fiyat kilitlidir.</div></details>
+      <details class="rv"><summary>Şubeyim, fiyatı merkez belirliyor.</summary><div class="a">Sorun değil. Merkez zam yapınca sen söylersin, biz gireriz. Fiyat listesini senin girmen gerekmiyor — hiçbir ekrana dokunmuyorsun.</div></details>
       <details class="rv"><summary>Müşterim yaşlı, uygulama kullanmaz.</summary><div class="a">Uygulama yok; zaten kullandığı WhatsApp. Yakında sesli mesajla da sipariş verebilecek.</div></details>
       <details class="rv"><summary>Gece gelen mesajlara da mı bakıyor?</summary><div class="a">Evet. Dükkân kapalıyken gelen sipariş sabah önünde olur. Vitrin 7/24 açık.</div></details>
       <details class="rv"><summary>Vazgeçersem?</summary><div class="a">Kapatırız, soru sormayız. İlk ay zaten komisyonsuz — denemenin riski yok.</div></details>
@@ -375,7 +394,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       </div>
       <div>
         <p style="font-family:var(--disp);font-weight:800;font-size:1.4rem">Okut, ilk mesajın hazır.</p>
-        <a class="btn" style="margin-top:14px" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum.">WhatsApp'tan yaz</a>
+        <a class="btn" data-wa style="margin-top:14px" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum.">WhatsApp'tan yaz</a>
       </div>
     </div>
   </div>
@@ -388,7 +407,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   </div>
 </footer>
 
-<a class="fab" id="fab" href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum." aria-label="WhatsApp'tan yaz">
+<a class="fab" id="fab" data-wa href="https://wa.me/905325550313?text=Merhaba%2C%20Yaz.Gel%27i%20d%C3%BCkk%C3%A2n%C4%B1m%20i%C3%A7in%20merak%20ediyorum." aria-label="WhatsApp'tan yaz">
   <svg viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
 </a>
 
@@ -406,31 +425,147 @@ rng.addEventListener('input',calc);calc();
 const fab=document.getElementById('fab');
 addEventListener('scroll',()=>{fab.classList.toggle('show',scrollY>500)},{passive:true});
 
-// ── hero canlı sohbet ──
-const chatEl=document.getElementById('chat');
-const seq=[
- {s:'in', h:'Yarım kilo ezine, 2 kavanoz kestane balı. Bi de anneannemin peyniri 😊', d:900},
- {s:'out',h:'Anneannenin peyniri = Tam Yağlı Tulum, hatırlıyorum 🙂 Üçünü de ekledim. Başka bir şey? <span class="tick">✓✓</span>', d:1700, type:true},
- {s:'in', h:'Yok, tamamdır. Yarın öğlen alırım', d:1400},
- {s:'out',h:'<span class="receipt">Ezine ~0,5 kg — ~225₺<br>Kestane balı ×2 — 700₺<br>Tulum ~0,5 kg — ~300₺<br><b>Toplam ~1.225₺ · Yarın 12:00 · Gel-al</b></span>Onaylıyor musun? <span class="tick">✓✓</span>', d:2100, type:true},
- {s:'in', h:'Onay 👍', d:1400},
- {s:'out',h:'Poşetin 12:00\'de hazır. Bekleriz! <span class="tick">✓✓</span>', d:2600, type:true}
-];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function renderStatic(){chatEl.innerHTML='';seq.forEach(m=>{const b=document.createElement('div');b.className='msg '+m.s+' show';b.innerHTML=m.h;chatEl.appendChild(b)})}
-async function play(){
-  chatEl.innerHTML='';
-  const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';
-  for(const m of seq){
-    if(m.type){chatEl.appendChild(ty);ty.classList.add('show');await wait(1000);ty.classList.remove('show');ty.remove()}
-    const b=document.createElement('div');b.className='msg '+m.s;b.innerHTML=m.h;chatEl.appendChild(b);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));
-    await wait(m.d);
+// ── sektör varyantları ──
+const VARIANTS = {
+  sarkuteri:{
+    wa:"Şarküterim var, Yaz.Gel'i konuşmak istiyorum.",
+    vaat:"Tartıdan kalkma. Yazan yazsın, poşet hazır olsun.",
+    dert:[
+      ["Abi yarım kilo ezine ayırır mısın","07:12"],
+      ["Bugün tulum var mı? Kaça?","07:13"],
+      ["Geçen aldığım İtalyan salamdan kaldı mı?","12:41"],
+      ["Sepeti akşam alacağım, ayırın lütfen","17:20"]
+    ],
+    seq:[
+      {s:'in', h:'Abi yarım kilo ezine, bi de anneannemin peyniri', d:1100},
+      {s:'out',h:'Anneannenin peyniri = Tam Yağlı Tulum 🙂 İkisini de ekledim. Başka? <span class="tick">✓✓</span>', d:1700, type:true},
+      {s:'in', h:'Yeter. Yarın öğlen alırım', d:1400},
+      {s:'out',h:'<span class="receipt">Ezine ~0,5 kg — ~225₺<br>Tulum ~0,5 kg — ~300₺<br><b>Toplam ~525₺ · Yarın 12:00 · Gel-al</b></span>Onaylıyor musun? <span class="tick">✓✓</span>', d:2800, type:true}
+    ]
+  },
+  tatlici:{
+    wa:"Tatlıcıyım, Yaz.Gel'i konuşmak istiyorum.",
+    vaat:"Bayram siparişi kafada tutulmaz. Deftere yazılır.",
+    dert:[
+      ["Cumartesiye 1 tepsi fıstıklı ayırır mısınız","09:05"],
+      ["Bu tepsi kaç kişilik?","11:30"],
+      ["Şekersiz olanı var mı?","14:02"],
+      ["Saat 5'te alacaktım, 7 olsa olur mu?","16:48"]
+    ],
+    seq:[
+      {s:'in', h:'Cumartesi öğlene 1 tepsi fıstıklı baklava ayırır mısınız', d:1300},
+      {s:'out',h:'Ayırdım 🙂 Tepsi ~2 kg oluyor, uygun mu? <span class="tick">✓✓</span>', d:1600, type:true},
+      {s:'in', h:'Uygun', d:1200},
+      {s:'out',h:'<span class="receipt">Fıstıklı baklava 1 tepsi (~2 kg) — ~1.800₺<br><b>Cumartesi 12:00 · Gel-al</b></span>Onaylıyor musun? <span class="tick">✓✓</span>', d:2800, type:true}
+    ]
+  },
+  kasap:{
+    wa:"Kasabım, Yaz.Gel'i konuşmak istiyorum.",
+    vaat:"Tezgâhtan kalkma. Sipariş defterde, poşet hazır.",
+    dert:[
+      ["Yarım kilo kıyma çektirir misin","08:40"],
+      ["Bugün kuzu var mı? Kaça?","10:15"],
+      ["Akşama 4 pirzola ayırır mısınız","15:33"],
+      ["Kuşbaşıyı yağsız yapın, akşam alırım","17:05"]
+    ],
+    seq:[
+      {s:'in', h:'Yarım kilo kıyma, bir de 4 pirzola çektirir misin', d:1200},
+      {s:'out',h:'Kıyma yağlı mı yağsız mı olsun? <span class="tick">✓✓</span>', d:1500, type:true},
+      {s:'in', h:'Az yağlı', d:1100},
+      {s:'out',h:'<span class="receipt">Az yağlı kıyma ~0,5 kg — ~280₺<br>Kuzu pirzola ×4 — ~700₺<br><b>Toplam ~980₺ · Bugün 18:00 · Gel-al</b></span>Onaylıyor musun? <span class="tick">✓✓</span>', d:2800, type:true}
+    ]
+  },
+  borekci:{
+    wa:"Börekçiyim, Yaz.Gel'i konuşmak istiyorum.",
+    vaat:"Yarın kaç tepsi açacağını, bu gece bilirsin.",
+    dert:[
+      ["Yarın sabaha 2 tepsi olur mu? Misafirim var","22:47"],
+      ["Bugün ıspanaklı var mı?","07:50"],
+      ["Kapalısınız ama sipariş verebilir miyim?","23:10"],
+      ["Bitti mi yaa, akşam gelecektim 🙁","18:30"]
+    ],
+    seq:[
+      {s:'in', h:'Yarın sabaha 2 tepsi su böreği olur mu?', d:1200},
+      {s:'out',h:'Olur 🙂 Peynirli mi kıymalı mı? <span class="tick">✓✓</span>', d:1500, type:true},
+      {s:'in', h:'Peynirli', d:1100},
+      {s:'out',h:'<span class="receipt">2 tepsi peynirli su böreği — ~900₺<br><b>Yarın 09:00 · Gel-al</b></span>Not aldım, hamuru ona göre açıyoruz. Onaylıyor musun? <span class="tick">✓✓</span>', d:2800, type:true}
+    ]
+  },
+  diger:{
+    wa:"Merhaba, Yaz.Gel'i dükkânım için merak ediyorum.",
+    vaat:"Telefon susar, poşetler sıralanır.",
+    dert:[
+      ["Abi bunu ayırır mısın","07:12"],
+      ["Bugün var mı? Kaça?","07:13"],
+      ["Dün mesaj attım, cevap gelmedi 🙁","12:41"],
+      ["Kapalısınız ama yarına sipariş?","22:47"]
+    ],
+    seq:null
   }
-  await wait(3500);play();
-}
+};
+VARIANTS.diger.seq = VARIANTS.sarkuteri.seq;
+
+// ── hero canlı sohbet + sektör seçici ──
+const chatEl=document.getElementById('chat');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-reduced?renderStatic():play();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LOOP=0;
+
+function renderStatic(seq){
+  chatEl.innerHTML='';
+  seq.forEach(m=>{
+    const b=document.createElement('div');
+    b.className='msg '+m.s+' show';
+    b.innerHTML=m.h;
+    chatEl.appendChild(b);
+  });
+  chatEl.scrollTop=chatEl.scrollHeight;
+}
+async function play(seq,token){
+  const ty=document.createElement('div');
+  ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';
+  while(token===LOOP){
+    chatEl.innerHTML='';
+    for(const m of seq){
+      if(token!==LOOP)return;
+      if(m.type){
+        chatEl.appendChild(ty);ty.classList.add('show');
+        chatEl.scrollTop=chatEl.scrollHeight;
+        await wait(1000);
+        if(token!==LOOP)return;
+        ty.classList.remove('show');ty.remove();
+      }
+      const b=document.createElement('div');
+      b.className='msg '+m.s;b.innerHTML=m.h;
+      chatEl.appendChild(b);
+      chatEl.scrollTop=chatEl.scrollHeight;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));
+      await wait(m.d);
+    }
+    await wait(3500);
+  }
+}
+function restartChat(seq){
+  LOOP++;
+  if(reduced) renderStatic(seq);
+  else play(seq,LOOP);
+}
+function switchSector(key){
+  const v=VARIANTS[key];
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('is-on', c.dataset.sec===key));
+  document.getElementById('dertBox').innerHTML =
+    v.dert.map(([t,saat])=>`<div class="row"><span class="b">${t}</span><span class="time">${saat}</span></div>`).join('') +
+    '<p class="foot">… hepsi sen tartıdayken, kasadayken, fırındayken.</p>';
+  document.getElementById('vaat').textContent = v.vaat;
+  document.querySelectorAll('a[data-wa]').forEach(a=>{
+    a.href='https://wa.me/905325550313?text='+encodeURIComponent(v.wa);
+  });
+  restartChat(v.seq);
+}
+document.querySelectorAll('.chip').forEach(c=>
+  c.addEventListener('click',()=>switchSector(c.dataset.sec))
+);
+switchSector('sarkuteri');
 </script>
 </body>
 </html>
